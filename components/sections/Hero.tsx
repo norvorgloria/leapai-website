@@ -31,7 +31,7 @@ function Illustration() {
   const people: [number, number][] = [[64, 96], [36, 210], [70, 324], [48, 440], [150, 150]];
   return (
     <figure className="relative mx-auto w-full max-w-[34rem]">
-      <svg viewBox="0 0 600 530" role="img" aria-label="Conceptual illustration: people on the left connect through an AI agent to eligible opportunities on the right." className="h-auto w-full">
+      <svg viewBox="0 0 600 530" role="img" aria-label="People on the left connect through an AI agent to eligible opportunities on the right." className="h-auto w-full">
         <defs>
           <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#1649FF" stopOpacity="0.55" />
@@ -57,7 +57,6 @@ function Illustration() {
         <OpportunityCard y={229} title="Customer support" tag="Check restrictions" delay={1.1} good={false} />
         <OpportunityCard y={384} title="Freelance writing" tag="Open to Africa" delay={2} good />
       </svg>
-      <figcaption className="mt-2 text-center text-xs uppercase tracking-[0.16em] text-white/60">Conceptual illustration. Sample opportunities, not live listings.</figcaption>
     </figure>
   );
 }
@@ -71,7 +70,7 @@ export function Hero() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">
             <span className="h-2 w-2 rounded-full bg-yellow" aria-hidden="true" />
-            Pre launch nonprofit AI initiative
+            Nonprofit AI initiative
           </p>
           <h1 id="hero-title" className="font-display text-[2.9rem] font-bold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[5.4rem]">
             <span className="text-yellow">259 million</span> young people. A world of untapped potential.

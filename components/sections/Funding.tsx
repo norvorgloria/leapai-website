@@ -39,7 +39,7 @@ export function Funding({ cta = true }: { cta?: boolean }) {
 
       <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <p className="max-w-2xl text-sm leading-relaxed text-muted">
-          We plan to combine grants with institutional revenue from employers, universities, NGOs and sponsors to keep essential job seeker access free. Pricing and willingness to pay remain to be validated. Funding is not secured and we are not yet accepting donations.
+          We plan to combine grants with institutional revenue from employers, universities, NGOs and sponsors to keep essential job seeker access free.
         </p>
         {cta && (
           <div className="flex flex-wrap gap-3">

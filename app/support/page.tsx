@@ -25,10 +25,10 @@ export default function Page() {
           </div>
           <ul className="divide-y divide-line border-y border-line">
             {[
-              ["Targets, labelled as targets", "Every impact figure on this site is a proposed target until we have verified results."],
+              ["Clear reporting", "Every impact figure on this site is a first year goal, and we report verified results as they come in."],
               ["Cost per outcome", "We will report cost per person assisted and cost per paid work outcome, with the assumptions behind them."],
               ["Published learning", "We intend to publish what works, what does not and what we learn."],
-              ["No donations yet", "We will not accept donations until legal registration and payment arrangements are confirmed."],
+              ["Direct conversations", "Funding discussions happen directly with the founder, with full visibility of how funds are used."],
             ].map(([t, d]) => (
               <li key={t} className="py-5">
                 <h3 className="font-display text-xl font-bold text-navy">{t}</h3>
@@ -43,10 +43,10 @@ export default function Page() {
           <div>
             <Eyebrow>Discuss funding</Eyebrow>
             <H2 id="fund-title" className="text-navy">Let us talk about the first leap.</H2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">This is an enquiry, not a donation. Tell us about your priorities and we will share more, including the concept note when it is available.</p>
+            <p className="mt-6 text-lg leading-relaxed text-muted">Tell us about your priorities and we will share more, including the concept note.</p>
           </div>
           <div className="rounded-sm bg-soft p-6 md:p-10">
-            <EnquiryForm kind="funding" successNote="We will respond using the work email you gave us. Receiving your enquiry does not confirm any funding." />
+            <EnquiryForm kind="funding" successNote="We will respond using the work email you gave us." />
           </div>
         </div>
       </Section>

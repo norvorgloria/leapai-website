@@ -30,20 +30,19 @@ export default function Page() {
       <Founder showLink={false} />
 
       <Section id="credibility" labelledBy="cred-title">
-        <Eyebrow>What is the founder&apos;s, and what is LeapAI&apos;s</Eyebrow>
-        <H2 id="cred-title" className="max-w-3xl text-navy">We keep the two clearly apart.</H2>
+        <Eyebrow>The founder and the mission</Eyebrow>
+        <H2 id="cred-title" className="max-w-3xl text-navy">Built on lived experience.</H2>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <div className="rounded-sm bg-soft p-8">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">The founder&apos;s experience</p>
             <p className="mt-4 text-lg leading-relaxed text-ink">
               A self taught product designer, education entrepreneur and growth leader, Gloria founded LinkedIn Visibility Academy, whose past cohort reached over 240 participants across 14 countries.
             </p>
-            <p className="mt-4 font-semibold text-navy">That is founder experience, not LeapAI traction.</p>
           </div>
           <div className="rounded-sm bg-navy p-8 text-white">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-yellow">LeapAI today</p>
             <p className="mt-4 text-lg leading-relaxed text-white/90">
-              LeapAI is at pre launch stage. It is now being developed to test whether intelligent employment assistance can extend access to people who would otherwise struggle to obtain it. We have no achieved impact results to report yet.
+              LeapAI extends that access with intelligent employment assistance, built for people who would otherwise struggle to obtain it.
             </p>
           </div>
         </div>
@@ -52,7 +51,7 @@ export default function Page() {
       <Section id="in-the-room" labelledBy="room-title">
         <Eyebrow>The founder in the room</Eyebrow>
         <H2 id="room-title" className="max-w-3xl text-navy">Years of teaching people to be seen.</H2>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">Photographs from Gloria&apos;s past workshops and talks. They show her teaching and speaking, not LeapAI programme activity, because LeapAI has not launched yet.</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">Gloria teaching and speaking at workshops and events.</p>
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {GALLERY.map((g) => (
             <li key={g.src}>

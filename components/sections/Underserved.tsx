@@ -1,13 +1,13 @@
 import { Section, Eyebrow, H2, Badge } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import Image from "next/image";
 
 const focus = ["Women", "Unemployed young people", "Underserved communities", "People facing geographical employment restrictions", "Individuals without access to expensive AI tools"];
 const principles = [
   { t: "Free essential assistance", d: "Core help to find and pursue work stays free for the people we serve.", s: "Our principle" },
   { t: "Mobile first design", d: "Designed for affordable Android phones before large screens.", s: "Our principle" },
-  { t: "Low data accessibility", d: "Lightweight experiences for slow and expensive connections.", s: "Planned" },
-  { t: "Voice and multilingual capabilities", d: "Speaking and reading in the languages people actually use.", s: "Planned" },
+  { t: "Low data accessibility", d: "Lightweight experiences for slow and expensive connections.", s: "Our principle" },
+  { t: "Voice and multilingual capabilities", d: "Speaking and reading in the languages people actually use.", s: "Our principle" },
 ];
 
 export function Underserved() {
@@ -30,11 +30,9 @@ export function Underserved() {
           </ul>
         </div>
         <div className="space-y-6">
-          <PhotoPlaceholder
-            label="Young women and graduates using phones for work"
-            hint="Use authentic, dignified photography of capable professionals, with consent. No stock images that show people as helpless recipients."
-            ratio="16 / 10"
-          />
+          <div className="relative overflow-hidden rounded-sm" style={{ aspectRatio: "16 / 10" }}>
+            <Image src="/images/speaking-ug-bootcamp.jpg" alt="Gloria Norvor teaching a room of young professionals at the University of Ghana" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "55% 50%" }} />
+          </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {principles.map((p) => (
               <li key={p.t} className="rounded-sm bg-white p-5 shadow-[0_1px_0_#d9e2f5]">

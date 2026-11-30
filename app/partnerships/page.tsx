@@ -47,7 +47,7 @@ export default function Page() {
             <p className="mt-6 text-lg leading-relaxed text-muted">Tell us about your organisation and how you would like to work with LeapAI. We will respond personally.</p>
           </div>
           <div className="rounded-sm bg-soft p-6 md:p-10">
-            <EnquiryForm kind="partnership" successNote="We will respond to your enquiry using the work email you gave us. Receiving your enquiry does not confirm a partnership." />
+            <EnquiryForm kind="partnership" successNote="We will respond to your enquiry using the work email you gave us." />
           </div>
         </div>
       </Section>

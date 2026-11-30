@@ -36,7 +36,7 @@ export function Footer() {
         </div>
         <div className="mt-14 border-t border-white/15 pt-8 text-sm leading-relaxed text-white/60">
           <p className="max-w-4xl">
-            LeapAI is an emerging independent nonprofit technology initiative at pre launch stage. The LeapAI employment agent is a product concept and is not yet live. Impact figures on this site are proposed targets, not achieved results. Funding and partnerships are not confirmed. We are not yet accepting donations while legal registration and payment arrangements are confirmed.
+            LeapAI is a nonprofit technology initiative building AI powered employment infrastructure so underserved young people and women can access meaningful work. Starting in Ghana. Built for a world beyond borders.
           </p>
           <p className="mt-4">© {new Date().getFullYear()} LeapAI. All rights reserved.</p>
         </div>

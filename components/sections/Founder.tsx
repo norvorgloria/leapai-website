@@ -12,7 +12,7 @@ export function Founder({ showLink = true }: { showLink?: boolean }) {
           <div className="relative mx-auto max-w-md lg:max-w-none">
             <PhotoPlaceholder
               label="Photograph of Gloria Norvor, founder"
-              hint="Replace with your own portrait. Portrait ratio 4:5, at least 1200 pixels wide. Set FOUNDER_PHOTO in lib/site.ts."
+              hint=""
               src={FOUNDER_PHOTO}
               alt="Gloria Norvor speaking with a microphone at a workshop"
             />
@@ -30,7 +30,6 @@ export function Founder({ showLink = true }: { showLink?: boolean }) {
             <p className="font-display text-2xl font-semibold text-blue">That is why I&apos;m building LeapAI.</p>
           </div>
           <p className="mt-6 font-display font-semibold text-navy">Gloria Norvor, Founder</p>
-          <p className="mt-2 max-w-lg text-sm text-muted">This is the founder&apos;s own experience. It is not a LeapAI result. LeapAI is at pre launch stage.</p>
           {showLink && (
             <p className="mt-6">
               <Link href="/story" className="font-semibold text-blue underline decoration-2 underline-offset-4 hover:text-blue-700">Read the full story →</Link>

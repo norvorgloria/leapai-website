@@ -6,7 +6,7 @@ import { ImpactDashboard } from "@/components/sections/ImpactDashboard";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("Our Impact", "LeapAI's proposed 2027 impact targets, theory of change and measurement approach. Targets are hypotheses, not achieved results.", "/impact");
+export const metadata = pageMeta("Our Impact", "LeapAI's 2027 impact goals, theory of change and measurement approach.", "/impact");
 
 const chain = [
   "Accessible AI and genuine employer opportunities",
@@ -53,7 +53,7 @@ export default function Page() {
           <div>
             <Eyebrow>How we will measure</Eyebrow>
             <H2 id="meas-title" className="text-navy">What happens after the application.</H2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">At a $100,000 programme budget, the targets imply $10 per assisted person and approximately $333 per paid work outcome.</p>
+            <p className="mt-6 text-lg leading-relaxed text-muted">At a $100,000 programme budget, the goals imply $10 per assisted person and approximately $333 per paid work outcome.</p>
           </div>
           <ul className="divide-y divide-line border-y border-line">
             {[
@@ -61,7 +61,7 @@ export default function Page() {
               ["30, 60 and 90 day follow ups", "We check back to see what happened next."],
               ["Verified outcomes", "Paid work and income are verified, with the person's consent."],
               ["Incremental income, assessed separately", "Gross earnings are not the same as additional income caused by LeapAI."],
-              ["Honest reporting", "Targets are hypotheses, not results. We intend to publish what works, what does not and what we learn."],
+              ["Honest reporting", "We publish what works, what does not and what we learn."],
             ].map(([t, d]) => (
               <li key={t} className="py-5">
                 <h3 className="font-display text-xl font-bold text-navy">{t}</h3>

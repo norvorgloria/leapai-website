@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { FORMS, validate, type Errors, type FormKind, type Values } from "@/lib/forms";
 import { SITE } from "@/lib/site";
 
-type Status = "idle" | "submitting" | "success" | "not_configured" | "error";
+type Status = "idle" | "submitting" | "success" | "not_configured" | "emailed" | "error";
 
 const inputCls =
   "mt-1.5 w-full rounded-sm border-2 border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none aria-[invalid=true]:border-[#b42318]";
@@ -24,6 +24,14 @@ export function EnquiryForm({ kind, successNote, tone = "light" }: { kind: FormK
     if (errors[name]) setErrors((e) => ({ ...e, [name]: "" }));
   };
 
+  function openEmail() {
+    const lines = cfg.fields.map((f) => `${f.label}: ${values[f.name] ?? ""}`);
+    const subject = `${cfg.title} from the LeapAI website`;
+    const body = `${lines.join("\n")}\n\nI agree to LeapAI contacting me about this.`;
+    window.location.href = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("emailed");
+  }
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (status === "submitting") return;
@@ -35,9 +43,9 @@ export function EnquiryForm({ kind, successNote, tone = "light" }: { kind: FormK
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-    // The GitHub Pages build has no server, so nothing can be saved. Say so instead of pretending.
+    // The static site has no server, so the message is handed to the visitor's email app, addressed to us.
     if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true") {
-      setStatus("not_configured");
+      openEmail();
       return;
     }
     setStatus("submitting");
@@ -52,7 +60,7 @@ export function EnquiryForm({ kind, successNote, tone = "light" }: { kind: FormK
       if (res.ok && data.ok === true) {
         setStatus("success");
       } else if (res.status === 503 && data.error === "not_configured") {
-        setStatus("not_configured");
+        openEmail();
       } else if (res.status === 422 && data.errors) {
         setErrors(data.errors);
         setStatus("idle");
@@ -151,12 +159,11 @@ export function EnquiryForm({ kind, successNote, tone = "light" }: { kind: FormK
         </div>
       </div>
 
-      {status === "not_configured" && (
-        <div role="alert" className="mt-6 rounded-sm border-2 border-navy bg-yellow/30 p-4 text-navy">
-          <p className="font-semibold">This form is not connected to our database yet, so nothing has been sent or saved.</p>
+      {status === "emailed" && (
+        <div role="status" className="mt-6 rounded-sm border-2 border-blue bg-soft p-4 text-navy">
+          <p className="font-semibold">Your email app should open with your message ready. Press send to complete it.</p>
           <p className="mt-1 text-sm">
-            We are sorry for the inconvenience.{" "}
-            {SITE.contactEmail ? <>Please email us at <a className="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> instead.</> : "Please check back soon."}
+            If nothing opened, email us at <a className="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
           </p>
         </div>
       )}

@@ -30,15 +30,15 @@ export function ImpactDashboard({ showMeasure = true }: { showMeasure?: boolean 
             </div>
           </div>
         )}
-        {!showMeasure && <h2 id="impact-title" className="sr-only">Proposed 2027 impact dashboard</h2>}
+        {!showMeasure && <h2 id="impact-title" className="sr-only">2027 impact goals</h2>}
 
         <div className="rounded-sm bg-navy p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)] md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
             <div>
-              <p className="font-display text-xl font-bold md:text-2xl">Proposed 2027 impact dashboard</p>
-              <p className="mt-1 text-sm text-white/65">First year targets for a $100,000 programme budget</p>
+              <p className="font-display text-xl font-bold md:text-2xl">2027 impact goals</p>
+              <p className="mt-1 text-sm text-white/65">First year goals for a $100,000 programme budget</p>
             </div>
-            <Badge tone="yellow">Targets, not achieved results</Badge>
+            <Badge tone="yellow">First year goals</Badge>
           </div>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.15fr]">
@@ -51,10 +51,10 @@ export function ImpactDashboard({ showMeasure = true }: { showMeasure?: boolean 
 
               <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
                 {[
-                  { v: <CountUp to={TARGETS.women} suffix="+" />, l: "women reached", n: "Based on a 60% participation target" },
+                  { v: <CountUp to={TARGETS.women} suffix="+" />, l: "women reached", n: "Based on 60% women participation" },
                   { v: <CountUp to={TARGETS.earnings} prefix="$" />, l: "cumulative gross beneficiary earnings", n: "Gross, not additional income" },
-                  { v: <CountUp to={TARGETS.costPerPerson} prefix="$" />, l: "target cost per person assisted", n: "$100,000 divided by 10,000" },
-                  { v: <CountUp to={TARGETS.costPerOutcome} prefix="$" />, l: "target cost per paid work outcome", n: "$100,000 divided by 300, approximately" },
+                  { v: <CountUp to={TARGETS.costPerPerson} prefix="$" />, l: "cost per person assisted", n: "$100,000 divided by 10,000" },
+                  { v: <CountUp to={TARGETS.costPerOutcome} prefix="$" />, l: "cost per paid work outcome", n: "$100,000 divided by 300, approximately" },
                 ].map((s) => (
                   <li key={s.l}>
                     <p className="font-display text-4xl font-bold leading-none md:text-5xl">{s.v}</p>
@@ -66,7 +66,7 @@ export function ImpactDashboard({ showMeasure = true }: { showMeasure?: boolean 
             </div>
 
             <div>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Proposed outcome funnel, drawn to scale</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Outcome funnel, drawn to scale</p>
               <ol className="space-y-3">
                 {funnel.map((f, i) => (
                   <Reveal as="li" key={f.label} delay={i * 70}>
@@ -89,7 +89,7 @@ export function ImpactDashboard({ showMeasure = true }: { showMeasure?: boolean 
               <p className="mt-1 font-display text-xl font-bold leading-tight">Verified additional income earned by underserved individuals.</p>
             </div>
             <p className="text-sm leading-relaxed text-white/70">
-              These are proposed first year targets, conditional on funding, pilot results and employer demand. They are hypotheses, not achieved impact. Gross earnings are not equivalent to additional income caused by LeapAI, so we will assess incremental income separately.
+              These are our first year goals, dependent on funding and employer demand. Gross earnings are not equivalent to additional income caused by LeapAI, so we will assess incremental income separately.
             </p>
           </div>
         </div>

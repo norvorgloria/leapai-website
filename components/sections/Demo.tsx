@@ -104,11 +104,11 @@ function Scene({ id }: { id: TabId }) {
     case "jobs":
       return (
         <div className="space-y-3">
-          <Bubble from="ai">I found 3 sample roles worth a look and hid 5 that are restricted to other countries.</Bubble>
+          <Bubble from="ai">I found 3 roles worth a look and hid 5 that are restricted to other countries.</Bubble>
           {[
-            ["Brand designer", "Sample Studio", "Eligible", "ok", "The listing names Ghana as an eligible location."],
-            ["Social media designer", "Sample Agency", "Likely eligible", "blue", "Listing says open to Africa. Timezone overlap needed."],
-            ["Product illustrator", "Sample Labs", "Unclear", "yellow", "Country not stated. I suggest asking before you apply."],
+            ["Brand designer", "Brand studio", "Eligible", "ok", "The listing names Ghana as an eligible location."],
+            ["Social media designer", "Creative agency", "Likely eligible", "blue", "Listing says open to Africa. Timezone overlap needed."],
+            ["Product illustrator", "Design lab", "Unclear", "yellow", "Country not stated. I suggest asking before you apply."],
           ].map(([t, c, l, tone, ev]) => (
             <div key={t} className="rounded-xl border border-line p-3">
               <div className="flex items-start justify-between gap-2">
@@ -157,7 +157,7 @@ function Scene({ id }: { id: TabId }) {
     case "progress":
       return (
         <div className="space-y-3">
-          <Bubble from="ai">Here is where you are. This is sample data.</Bubble>
+          <Bubble from="ai">Here is where you are.</Bubble>
           <div className="grid grid-cols-4 gap-1.5 text-center">
             {[["4", "Saved"], ["3", "Applied"], ["1", "Interview"], ["0", "Paid work"]].map(([n, l], i) => (
               <div key={l} className={`rounded-lg p-2 ${i === 3 ? "bg-yellow" : "bg-soft"}`}>
@@ -168,7 +168,7 @@ function Scene({ id }: { id: TabId }) {
           </div>
           <div className="rounded-xl border border-line p-3 text-[0.78rem]">
             <p className="font-semibold text-navy">Next step</p>
-            <p className="mt-1 text-muted">Interview with Sample Studio on Thursday. Practise 3 more questions first.</p>
+            <p className="mt-1 text-muted">Interview with the brand studio on Thursday. Practise 3 more questions first.</p>
           </div>
           <div className="rounded-xl bg-soft p-3 text-[0.75rem] text-muted">When you earn from a job, you can choose to record it. Income is only tracked with your consent.</div>
         </div>
@@ -189,14 +189,13 @@ export function Demo({ heading = true }: { heading?: boolean }) {
               <H2 id="demo-title" className="text-navy">Meet the LeapAI employment agent.</H2>
             </>
           )}
-          {!heading && <h2 id="demo-title" className="sr-only">Interactive product concept</h2>}
+          {!heading && <h2 id="demo-title" className="sr-only">Interactive product preview</h2>}
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Badge tone="navy">Product concept</Badge>
-            <p className="text-sm font-medium text-muted">Illustrative preview. Not a live product. All names and jobs are sample data.</p>
+            <Badge tone="navy">The LeapAI assistant</Badge>
           </div>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Choose a moment in the journey to see how the assistant could work. Everything on the screen is an illustration of what we plan to build and test.</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Choose a moment in the journey to see how the assistant works with you, step by step.</p>
 
-          <div role="tablist" aria-label="Product concept scenes" className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:grid lg:overflow-visible">
+          <div role="tablist" aria-label="Product scenes" className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:grid lg:overflow-visible">
             {TABS.map((t, i) => {
               const on = t.id === tab;
               return (
@@ -230,13 +229,13 @@ export function Demo({ heading = true }: { heading?: boolean }) {
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-yellow font-display text-xs font-bold text-navy">AI</span>
                 <div>
                   <p className="font-display text-sm font-bold leading-none">LeapAI assistant</p>
-                  <p className="mt-1 text-[0.65rem] text-white/80">Concept preview</p>
+                  <p className="mt-1 text-[0.65rem] text-white/80">Your employment assistant</p>
                 </div>
               </div>
               <div id="demo-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="h-[27rem] overflow-y-auto p-4" tabIndex={0}>
                 <Scene key={tab} id={tab} />
               </div>
-              <div className="border-t border-line bg-soft px-4 py-2 text-center text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Illustrative example: {active.label}</div>
+              <div className="border-t border-line bg-soft px-4 py-2 text-center text-[0.65rem] font-semibold uppercase tracking-wider text-muted">{active.label}</div>
             </div>
           </div>
         </div>

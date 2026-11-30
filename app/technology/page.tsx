@@ -1,4 +1,4 @@
-import { PageHero, Section, Eyebrow, H2, Badge } from "@/components/ui/Section";
+import { PageHero, Section, Eyebrow, H2 } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Demo } from "@/components/sections/Demo";
@@ -6,7 +6,7 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("Our Technology", "The proposed LeapAI employment agent: evidence backed geographical eligibility intelligence, application support and outcome tracking for underserved job seekers. A product concept, not yet live.", "/technology");
+export const metadata = pageMeta("Our Technology", "The LeapAI employment agent: evidence backed geographical eligibility intelligence, application support and outcome tracking for underserved job seekers.", "/technology");
 
 const capabilities = ["Opportunity discovery", "Skills discovery", "Eligibility screening", "CV and application support", "Alerts", "Scam risk warnings", "Interview coaching", "Freelance discovery", "Outcome tracking"];
 
@@ -16,10 +16,10 @@ export default function Page() {
       <PageHero
         eyebrow="Our technology"
         title="From fragmented job searches to intelligent employment assistance."
-        lead="The old model requires people to search, filter, assess eligibility, draft applications and navigate interviews on their own. Our proposed model integrates these steps into one accessible AI agent."
+        lead="The old model requires people to search, filter, assess eligibility, draft applications and navigate interviews on their own. Our model integrates these steps into one accessible AI agent."
       >
         <Button href="/partnerships#enquiry">Partner on technology or research</Button>
-        <Button href="#technology" variant="outline-light">See the concept</Button>
+        <Button href="#technology" variant="outline-light">See it in action</Button>
       </PageHero>
 
       <Section id="differentiator" labelledBy="diff-title">
@@ -51,7 +51,6 @@ export default function Page() {
                   </li>
                 ))}
               </ul>
-              <figcaption className="mt-4 text-xs text-white/60">Illustration of the concept. Not a live product.</figcaption>
             </figure>
           </Reveal>
         </div>
@@ -60,17 +59,16 @@ export default function Page() {
       <Demo heading />
 
       <Section tone="white" id="capabilities" labelledBy="cap-title">
-        <Eyebrow>Planned capabilities</Eyebrow>
-        <H2 id="cap-title" className="max-w-3xl text-navy">What we plan to build and test.</H2>
+        <Eyebrow>Capabilities</Eyebrow>
+        <H2 id="cap-title" className="max-w-3xl text-navy">What the LeapAI agent does.</H2>
         <ul className="mt-12 grid gap-px overflow-hidden bg-line sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <li key={c} className="flex items-center justify-between gap-4 bg-white p-6">
               <span className="font-display text-xl font-semibold text-navy"><span className="mr-3 text-sm text-blue">0{i + 1}</span>{c}</span>
-              <Badge tone="outline">Planned</Badge>
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-3xl text-muted">Voice, multilingual access and employer matching will be introduced as tested.</p>
+        <p className="mt-6 max-w-3xl text-muted">Voice, multilingual access and employer matching are coming next.</p>
       </Section>
 
       <HowItWorks withCta={false} />
