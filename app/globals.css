@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue: #1649ff;
+  --color-blue-700: #0f37d1;
+  --color-yellow: #ffd43b;
+  --color-navy: #081b40;
+  --color-navy-800: #0d2552;
+  --color-soft: #f0f5ff;
+  --color-ink: #172033;
+  --color-muted: #4a566e;
+  --color-line: #d9e2f5;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.8s ease-out infinite;
+  --animate-dash: dash 6s linear infinite;
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -48; }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible, .on-blue :focus-visible { outline-color: var(--color-yellow); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grid-bg-light {
+  background-image:
+    linear-gradient(to right, rgba(22,73,255,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22,73,255,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
