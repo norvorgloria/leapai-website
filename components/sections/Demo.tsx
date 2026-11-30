@@ -181,8 +181,8 @@ export function Demo({ heading = true }: { heading?: boolean }) {
   const active = TABS.find((t) => t.id === tab)!;
   return (
     <Section tone="soft" id="technology" labelledBy="demo-title">
-      <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20">
-        <div>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20">
+        <div className="min-w-0">
           {heading && (
             <>
               <Eyebrow>Meet the technology</Eyebrow>
@@ -223,7 +223,7 @@ export function Demo({ heading = true }: { heading?: boolean }) {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[22rem]">
+        <div className="mx-auto w-full min-w-0 max-w-[22rem]">
           <div className="relative rounded-[2.4rem] bg-navy p-3 shadow-[0_30px_60px_-20px_rgba(8,27,64,.5)]">
             <div className="overflow-hidden rounded-[1.8rem] bg-white">
               <div className="flex items-center gap-2.5 bg-blue px-4 py-3 text-white">
