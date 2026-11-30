@@ -14,7 +14,7 @@ export function Founder({ showLink = true }: { showLink?: boolean }) {
               label="Photograph of Gloria Norvor, founder"
               hint="Replace with your own portrait. Portrait ratio 4:5, at least 1200 pixels wide. Set FOUNDER_PHOTO in lib/site.ts."
               src={FOUNDER_PHOTO}
-              alt="Gloria Norvor, founder of LeapAI"
+              alt="Gloria Norvor speaking with a microphone at a workshop"
             />
             <div className="absolute -bottom-5 -right-3 bg-yellow px-5 py-3 font-display text-sm font-bold uppercase tracking-wider text-navy md:-right-6" aria-hidden="true">Gloria Norvor, Founder</div>
           </div>

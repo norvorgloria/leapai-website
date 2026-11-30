@@ -2,14 +2,14 @@ export const SITE = {
   name: "LeapAI",
   tagline: "Intelligence for human advancement.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.org",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "admin@glorianorvor.com",
+  founderLinkedIn: "https://www.linkedin.com/in/gloria-norvor/",
   privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? "/privacy",
   description:
     "LeapAI is an emerging nonprofit technology initiative building AI powered employment infrastructure so underserved young people and women can access meaningful work. Starting in Ghana. Built for a world beyond borders.",
 };
 
-/** Set to a path such as "/images/founder.jpg" once Gloria's photograph is added to /public/images. */
-export const FOUNDER_PHOTO: string | null = null;
+export const FOUNDER_PHOTO: string | null = "/images/founder.jpg";
 
 export const NAV = [
   { href: "/technology", label: "Our Technology" },

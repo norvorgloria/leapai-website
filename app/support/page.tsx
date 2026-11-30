@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Funding } from "@/components/sections/Funding";
 import { Sustainability } from "@/components/sections/Sustainability";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { FounderContact } from "@/components/sections/FounderContact";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("Support Our Mission", "LeapAI's founding fundraising goal is $100,000 across four stages: validate, build, expand, and scale and evaluate. Discuss funding opportunities with us.", "/support");
@@ -49,6 +50,7 @@ export default function Page() {
           </div>
         </div>
       </Section>
+      <FounderContact />
     </>
   );
 }

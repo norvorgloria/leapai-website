@@ -28,6 +28,8 @@ export function Footer() {
               <li><Link href="/support" className="text-white/80 hover:text-white">Discuss funding opportunities</Link></li>
               <li><Link href="/partnerships" className="text-white/80 hover:text-white">Become a partner</Link></li>
               <li><Link href="/early-access" className="text-white/80 hover:text-white">Join early access</Link></li>
+              <li><a href={`mailto:${SITE.contactEmail}`} className="text-white/80 hover:text-white">{SITE.contactEmail}</a></li>
+              <li><a href={SITE.founderLinkedIn} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white">Founder on LinkedIn</a></li>
               <li><Link href={SITE.privacyUrl} className="text-white/80 hover:text-white">Privacy notice</Link></li>
             </ul>
           </div>

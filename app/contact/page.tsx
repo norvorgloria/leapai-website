@@ -1,5 +1,6 @@
 import { PageHero, Section, Eyebrow } from "@/components/ui/Section";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { FounderContact } from "@/components/sections/FounderContact";
 import { pageMeta } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
@@ -33,6 +34,7 @@ export default function Page() {
           </div>
         </div>
       </Section>
+      <FounderContact />
     </>
   );
 }

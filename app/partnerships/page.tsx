@@ -2,6 +2,7 @@ import { PageHero, Section, Eyebrow, H2 } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Ecosystem } from "@/components/sections/Ecosystem";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { FounderContact } from "@/components/sections/FounderContact";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("Partnerships", "Partner with LeapAI: foundations, employers, universities, NGOs, governments and technology partners working to solve employment exclusion.", "/partnerships");
@@ -50,6 +51,7 @@ export default function Page() {
           </div>
         </div>
       </Section>
+      <FounderContact />
     </>
   );
 }
