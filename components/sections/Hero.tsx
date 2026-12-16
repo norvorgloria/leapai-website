@@ -80,6 +80,7 @@ export function Hero() {
             LeapAI is building AI powered employment infrastructure to help underserved young people and women access meaningful work, earn an income and participate in the global economy.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
+            {process.env.NEXT_PUBLIC_STATIC_PREVIEW !== "true" && <Button href="/agent" variant="yellow">Try the agent</Button>}
             <Button href="/partnerships" variant="yellow">Partner with us</Button>
             <Button href="/technology" variant="outline-light">Explore our technology</Button>
             <Link href="/early-access" className="px-2 py-3 text-[0.95rem] font-semibold text-yellow underline decoration-2 underline-offset-4 hover:text-white">Get early access</Link>
