@@ -26,6 +26,20 @@ export default function Agent() {
   const [error, setError] = useState("");
   const [jobError, setJobError] = useState("");
   const [question, setQuestion] = useState("");
+  const [progress, setProgress] = useState<Record<string, string>>({});
+
+  function track(j: Job, status: string) {
+    const key = `${j.title} at ${j.company}`;
+    const next = { ...progress, [key]: status };
+    if (!status) delete next[key];
+    setProgress(next);
+    try { localStorage.setItem("leapai-progress", JSON.stringify(next)); } catch {}
+  }
+
+  function adapt() {
+    const results = Object.entries(progress).slice(-15).map(([job, status]) => `${status}: ${job}`).join("\n");
+    ask([...history, { role: "user", text: `Here are my results so far:\n${results}\nAdjust my plan and tell me the next three steps.` }]);
+  }
 
   async function scout(p: Record<string, string>) {
     setJobError("");
@@ -46,6 +60,7 @@ export default function Agent() {
   }
 
   useEffect(() => {
+    try { setProgress(JSON.parse(localStorage.getItem("leapai-progress") ?? "{}") ?? {}); } catch {}
     try {
       const saved = JSON.parse(localStorage.getItem("leapai-profile") ?? "null");
       if (saved) { setProfile(saved); scout(saved); }
@@ -145,9 +160,20 @@ export default function Agent() {
                   <a href={j.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue underline">{j.title}</a>
                   {fresh.includes(j.url) && <span className="ml-2 rounded-full bg-yellow px-2 py-0.5 text-xs font-bold text-navy">New</span>}
                   <p className="text-sm text-muted">{j.company}. {j.location}. Source: {j.source}</p>
+                  <select aria-label={`Your progress on ${j.title}`} className="mt-2 rounded-lg border border-line px-2 py-2 text-sm" value={progress[`${j.title} at ${j.company}`] ?? ""} onChange={(e) => track(j, e.target.value)}>
+                    <option value="">Track your progress</option>
+                    <option>Saved</option>
+                    <option>Applied</option>
+                    <option>Got an interview</option>
+                    <option>No reply</option>
+                    <option>Got paid work</option>
+                  </select>
                 </li>
               ))}
             </ul>
+            {Object.keys(progress).length > 0 && (
+              <button type="button" className={`${button} mt-4`} disabled={busy} onClick={adapt}>Update my plan from my results</button>
+            )}
           </section>
         )}
       </div>
